@@ -8,12 +8,7 @@ import {
   OnGatewayDisconnect,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
-import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { Logger, UseGuards } from '@nestjs/common';
-import { SendMessageCommand } from '../commands/impl';
-import { MarkReadCommand } from '../commands/impl';
-import { SendMessageDto } from '../dto/send-message.dto';
-import { MarkReadDto } from '../dto/mark-read.dto';
+import { Logger } from '@nestjs/common';
 
 /**
  * CollaborationGateway — real-time WebSocket layer for messaging.
