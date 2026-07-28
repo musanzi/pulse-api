@@ -1,5 +1,4 @@
 import { IsString, IsOptional, IsUrl, IsInt, Min, Max, MaxLength, IsPhoneNumber } from 'class-validator';
-import { Transform } from 'class-transformer';
 
 /**
  * UpdateTalentProfileDto — PATCH semantics, all fields optional.

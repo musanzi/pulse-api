@@ -12,9 +12,11 @@ const qb = () => ({
   andWhere: jest.fn().mockReturnThis(),
   orderBy: jest.fn().mockReturnThis(),
   take: jest.fn().mockReturnThis(),
+  // The handler queries ORDER BY createdAt DESC, so the mock must return
+  // newest-first (as a real query would); the handler then reverses to oldest-first.
   getMany: jest.fn().mockResolvedValue([
-    { id: 'm1', content: 'Hello', createdAt: new Date('2026-01-01') },
     { id: 'm2', content: 'World', createdAt: new Date('2026-01-02') },
+    { id: 'm1', content: 'Hello', createdAt: new Date('2026-01-01') },
   ]),
 });
 

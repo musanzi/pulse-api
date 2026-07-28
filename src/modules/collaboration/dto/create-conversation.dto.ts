@@ -1,6 +1,6 @@
 import {
   IsArray, IsEnum, IsOptional, IsString, IsUUID,
-  ArrayMinSize, ArrayMaxSize, MaxLength, MinLength,
+  ArrayMinSize, ArrayMaxSize, MaxLength,
 } from 'class-validator';
 import { ConversationType } from '../enums';
 

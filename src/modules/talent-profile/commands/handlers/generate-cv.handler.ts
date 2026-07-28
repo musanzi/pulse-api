@@ -1,6 +1,6 @@
-import { BadRequestException, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { InjectRepository } from '@nestjs/typeorm';
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { TalentProfile } from '../../entities/talent-profile.entity';
 import { GenerateCvCommand } from '../impl';

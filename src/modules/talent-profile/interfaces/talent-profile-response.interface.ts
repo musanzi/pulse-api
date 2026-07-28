@@ -19,4 +19,4 @@ export interface ICvData {
   projects: unknown[];
 }
 
-export interface ITalentProfileResponse extends TalentProfile {}
+export type ITalentProfileResponse = TalentProfile;

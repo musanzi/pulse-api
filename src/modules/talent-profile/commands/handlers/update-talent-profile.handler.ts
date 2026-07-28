@@ -1,5 +1,5 @@
-import { BadRequestException, CommandHandler, ICommandHandler, NotFoundException } from '@nestjs/common';
-import { Logger } from '@nestjs/common';
+import { BadRequestException, Logger } from '@nestjs/common';
+import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { TalentProfile } from '../../entities/talent-profile.entity';
