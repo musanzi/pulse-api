@@ -14,9 +14,9 @@ import { MailerModule } from '@nestjs-modules/mailer';
 import { CqrsModule } from '@nestjs/cqrs';
 import { RolesModule } from './modules/roles/roles.module';
 // Product modules (PM roadmap) — each groups the underlying technical modules.
-import { TalentProfileModule } from './modules/talent-profile/talent-profile.module';
+import { TalentProfileModule } from './modules/talent-profile-module/talent-profile.module';
 import { MatchingModule } from './modules/matching/matching.module';
-import { CollaborationModule } from './modules/collaboration/collaboration.module';
+import { CollaborationModule } from './modules/collaboration-module/collaboration.module';
 import { AdminModule } from './modules/admin/admin.module';
 
 @Module({
