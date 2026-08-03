@@ -1,3 +1,5 @@
+import { IPagination } from '@/shared/interfaces';
+
 /** A grouped count, e.g. { OPEN: 12, DRAFT: 3 }. */
 export type IGroupedCounts = Record<string, number>;
 
@@ -37,4 +39,22 @@ export interface IEngagementAnalytics {
   recommendationsByStatus: IGroupedCounts;
   feedbackByType: IGroupedCounts;
   matches: number;
+}
+
+/** One point on a growth chart, e.g. { period: '2026-01-05', count: 12 }. */
+export interface ITimeseriesPoint {
+  period: string;
+  count: number;
+}
+
+/** A single organisation's slice of the platform. */
+export interface IOrganisationAnalytics {
+  organisationId: string;
+  quests: { total: number; byStatus: IGroupedCounts };
+  applications: { total: number; byStatus: IGroupedCounts; accepted: number };
+  members: number;
+}
+
+export interface IFilterAuditLog extends IPagination {
+  userId?: string;
 }

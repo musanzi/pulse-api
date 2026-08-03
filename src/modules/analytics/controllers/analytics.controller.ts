@@ -1,18 +1,23 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { Roles } from '@/modules/auth/decorators';
 import { RoleEnum } from '@/modules/auth/enums';
+import { TimeseriesQueryDto } from '../dto/timeseries-query.dto';
 import {
   IApplicationAnalytics,
   IEngagementAnalytics,
+  IOrganisationAnalytics,
   IOverviewAnalytics,
-  IQuestAnalytics
+  IQuestAnalytics,
+  ITimeseriesPoint
 } from '../interfaces';
 import {
   GetApplicationAnalyticsQuery,
   GetEngagementAnalyticsQuery,
+  GetOrganisationAnalyticsQuery,
   GetOverviewQuery,
-  GetQuestAnalyticsQuery
+  GetQuestAnalyticsQuery,
+  GetTimeseriesQuery
 } from '../queries';
 
 // The whole analytics surface is admin-only.
@@ -39,5 +44,15 @@ export class AnalyticsController {
   @Get('engagement')
   getEngagementAnalytics(): Promise<IEngagementAnalytics> {
     return this.queryBus.execute(new GetEngagementAnalyticsQuery());
+  }
+
+  @Get('timeseries')
+  getTimeseries(@Query() dto: TimeseriesQueryDto): Promise<ITimeseriesPoint[]> {
+    return this.queryBus.execute(new GetTimeseriesQuery(dto.metric, dto.period));
+  }
+
+  @Get('organisations/:organisationId')
+  getOrganisationAnalytics(@Param('organisationId') organisationId: string): Promise<IOrganisationAnalytics> {
+    return this.queryBus.execute(new GetOrganisationAnalyticsQuery(organisationId));
   }
 }
